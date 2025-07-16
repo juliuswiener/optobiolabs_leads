@@ -1,0 +1,168 @@
+{
+  "database": {
+    "name": "optobiolabs_leads",
+    "collections": {
+      "candidate_urls": "candidate_lab_urls",
+      "extracted_personnel": "leads",
+      "articles": "articles",
+      "authors": "leads",
+      "api_data": "api_data",
+      "leads": "leads",
+      "organizations": "organizations",
+      "research_articles": "articles",
+      "logs": "logs",
+      "researchers": "leads",
+      "researchers_input": "leads"
+    }
+  },
+  "scrapers": {
+    "shared": {
+      "user_agent": "ResearcherPipelineBot/1.0 (+http://goodbot.de/botinfo)",
+      "requests_timeout_seconds": 15,
+      "playwright_timeout_milliseconds": 30000,
+      "retry_max_attempts": 3,
+      "retry_wait_initial_seconds": 2,
+      "retry_wait_max_seconds": 10,
+      "html_tags_to_strip_entirely": [
+        "script",
+        "style",
+        "img",
+        "svg",
+        "picture",
+        "video",
+        "audio",
+        "canvas",
+        "link",
+        "meta",
+        "noscript",
+        "iframe",
+        "form",
+        "input",
+        "button",
+        "select",
+        "textarea",
+        "header",
+        "footer",
+        "nav",
+        "aside",
+        "dialog",
+        "figure",
+        "figcaption"
+      ],
+      "playwright_error_log_dir": "playwright_error_logs"
+    },
+    "pubmed": {
+      "email": "gyptii@gmail.com",
+      "query": "(\"optogenetics\" OR \"channelrhodopsin\" OR \"opsins\" OR \"chemogenetics\")",
+      "max_results": 100,
+      "max_age_months": 24
+    },
+    "arxiv": {
+      "query": "(cat:physics.optics OR cat:q-bio.NC OR cat:q-bio) AND (\"optogenetics\" OR \"channelrhodopsin\" OR \"opsins\" OR \"chemogenetics\")",
+      "max_articles": 100,
+      "sort_by": "SubmittedDate",
+      "sort_order": "DESCENDING"
+    },
+    "author_publications": {
+      "max_articles_per_source": 5
+    }
+  },
+  "api": {
+    "host": "0.0.0.0",
+    "port": 5001,
+    "debug_mode": false
+  },
+  "llm": {
+    "gemini_model_name": "gemini-1.5-flash-latest",
+    "gemini_api_call_delay_seconds": 2.5
+  },
+  "feature_flags": {
+    "profile_discovery_enabled": true,
+    "connection_detection_enabled": true,
+    "organization_linking_enabled": true,
+    "relationship_detection_enabled": true,
+    "organization_extraction_enabled": true,
+    "proxycurl_enable_person_enrichment": true,
+    "proxycurl_enable_company_enrichment": true
+  },
+  "services": {
+    "proxycurl": {
+      "rate_limit_requests_per_minute": 300,
+      "timeout_seconds": 60
+    },
+    "profile_discovery": {
+      "min_confidence": 0.7,
+      "max_links_per_page": 10
+    },
+    "connection_detection": {
+      "min_connection_confidence": 0.7,
+      "max_connections_per_person": 100
+    },
+    "organization_linking": {
+      "min_organization_match_confidence": 0.8,
+      "max_organizations_per_person": 10
+    }
+  },
+  "pipeline_statuses": {
+    "researcher": {
+      "pending_discovery": "pending_discovery",
+      "discovery_completed": "discovery_completed",
+      "discovery_lab_url_found": "discovery_lab_url_found",
+      "discovery_no_search_results": "discovery_no_search_results",
+      "discovery_no_lab_url_confirmed": "discovery_no_lab_url_confirmed",
+      "discovery_failed_no_name": "discovery_failed_no_name",
+      "discovery_error": "discovery_error"
+    },
+    "candidate": {
+      "pending_extraction": "pending_extraction",
+      "extraction_successful": "extraction_successful",
+      "extraction_llm_no_personnel": "extraction_llm_no_personnel_found",
+      "extraction_skipped_no_emails": "extraction_skipped_no_emails_on_page",
+      "extraction_failed_fetch_all": "extraction_failed_fetch_all",
+      "extraction_failed_no_html": "extraction_failed_no_html",
+      "extraction_failed_empty_markdown": "extraction_failed_empty_markdown",
+      "extraction_failed_llm": "extraction_failed_llm",
+      "extraction_failed_missing_url": "extraction_failed_missing_url",
+      "extraction_error": "extraction_error",
+      "profile_links_found": "profile_links_found",
+      "no_profile_links_found": "no_profile_links_found"
+    }
+  },
+  "connection_types": {
+    "co_author": "Co-author on research publication",
+    "lab_colleague": "Found on same lab website",
+    "supervisor_student": "Supervisor-student relationship",
+    "student_supervisor": "Student-supervisor relationship",
+    "collaboration": "Research collaboration",
+    "same_lab": "Same laboratory affiliation",
+    "hierarchy": "Organizational hierarchy",
+    "ai_detected": "AI-detected relationship"
+  },
+  "organization_types": {
+    "university": "University or academic institution",
+    "company": "Commercial company",
+    "research_institute": "Research institute or lab",
+    "government": "Government organization",
+    "hospital": "Hospital or medical center",
+    "other": "Other organization type"
+  },
+  "scoring": {
+    "data_completeness_weights": {
+      "email": 40,
+      "job_title": 25,
+      "linkedin_profile": 15,
+      "phone": 5,
+      "address": 5,
+      "publications": 5,
+      "research_areas": 5
+    },
+    "fit_score_questions": [
+      "Does the researcher's work focus on optogenetics or related fields?",
+      "Is the researcher affiliated with a top-tier university or research institute?",
+      "Does the researcher have recent publications in the field?",
+      "Is the researcher's research relevant to commercial applications?"
+    ]
+  },
+  "scrapers_pubmed_max_results": "200",
+  "scoring_data_completeness_weights_email": "35"
+}

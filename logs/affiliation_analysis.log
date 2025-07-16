@@ -1,0 +1,8 @@
+2025-06-24 16:30:06 - __main__ - INFO - [analyze_sample_affiliations.py:368] - Starting affiliation analysis... [corr_id=ca9bf9fc]
+2025-06-24 16:30:06 - __main__ - INFO - [analyze_sample_affiliations.py:77] - Fetching 100 sample leads with affiliations... [corr_id=ca9bf9fc]
+2025-06-24 16:30:06 - shared.mongo_handler - INFO - [mongo_handler.py:48] - Successfully connected to MongoDB: mongodb://localhost:27017/. [corr_id=ca9bf9fc]
+2025-06-24 16:30:06 - __main__ - INFO - [analyze_sample_affiliations.py:89] - Successfully fetched 100 leads with affiliation data [corr_id=ca9bf9fc]
+2025-06-24 16:30:06 - __main__ - INFO - [analyze_sample_affiliations.py:123] - Extracted 100 affiliation strings for analysis [corr_id=ca9bf9fc]
+2025-06-24 16:30:06 - __main__ - INFO - [analyze_sample_affiliations.py:176] - Starting comprehensive affiliation analysis... [corr_id=ca9bf9fc]
+2025-06-24 16:30:06 - __main__ - INFO - [analyze_sample_affiliations.py:362] - Analysis report saved to affiliation_analysis_report.md [corr_id=ca9bf9fc]
+2025-06-24 16:30:06 - __main__ - INFO - [analyze_sample_affiliations.py:406] - Affiliation analysis completed successfully [corr_id=ca9bf9fc]

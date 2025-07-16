@@ -1,0 +1,22 @@
+# Development and Testing Dependencies
+# Install with: pip install -r requirements-dev.txt
+
+# Jupyter notebook support (for interactive development and run_scrapers.ipynb)
+jupyter>=1.0.0
+ipykernel>=6.0.0
+
+# Testing framework and plugins
+pytest>=6.0.0
+pytest-cov>=4.0.0
+pytest-mock>=3.6.0
+
+# Code formatting and linting
+black>=22.0.0
+flake8>=4.0.0
+isort>=5.10.0
+
+# Additional development tools
+pylint>=2.15.0
+
+# Pre-commit hooks for code quality
+pre-commit>=2.20.0

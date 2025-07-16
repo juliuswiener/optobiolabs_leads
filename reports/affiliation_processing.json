@@ -1,0 +1,286 @@
+{
+  "metadata": {
+    "generated_at": "2025-07-09T19:43:27.065761+00:00",
+    "script_version": "1.0.0",
+    "processing_mode": "live",
+    "batch_size": 100,
+    "limit": null,
+    "resume_from": null,
+    "verbose": true
+  },
+  "summary_statistics": {
+    "total_leads_found": 512,
+    "total_leads_processed": 512,
+    "total_affiliations_processed": 32,
+    "total_organizations_created": 1,
+    "total_organizations_matched": 31,
+    "total_links_created": 32,
+    "total_migrations_performed": 0,
+    "total_errors": 0,
+    "total_skipped": 0,
+    "total_already_processed": 0,
+    "total_newly_processed": 512,
+    "batches_processed": 6,
+    "processing_time": 51.07765579223633,
+    "average_time_per_lead": 0.09976104646921158,
+    "leads_per_second": 10.023952588635101,
+    "cache_hit_rate": 0.0,
+    "ai_confidence_avg": 0.0,
+    "low_confidence_count": 0,
+    "processing_mode": "live"
+  },
+  "batch_reports": [
+    {
+      "batch_number": 1,
+      "batch_size": 100,
+      "leads_processed": 100,
+      "affiliations_processed": 0,
+      "organizations_created": 0,
+      "organizations_matched": 0,
+      "links_created": 0,
+      "migrations_performed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "already_processed": 0,
+      "newly_processed": 100,
+      "processing_time": 0.08333015441894531
+    },
+    {
+      "batch_number": 2,
+      "batch_size": 100,
+      "leads_processed": 100,
+      "affiliations_processed": 0,
+      "organizations_created": 0,
+      "organizations_matched": 0,
+      "links_created": 0,
+      "migrations_performed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "already_processed": 0,
+      "newly_processed": 100,
+      "processing_time": 0.06981801986694336
+    },
+    {
+      "batch_number": 3,
+      "batch_size": 100,
+      "leads_processed": 100,
+      "affiliations_processed": 0,
+      "organizations_created": 0,
+      "organizations_matched": 0,
+      "links_created": 0,
+      "migrations_performed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "already_processed": 0,
+      "newly_processed": 100,
+      "processing_time": 0.057291507720947266
+    },
+    {
+      "batch_number": 4,
+      "batch_size": 100,
+      "leads_processed": 100,
+      "affiliations_processed": 0,
+      "organizations_created": 0,
+      "organizations_matched": 0,
+      "links_created": 0,
+      "migrations_performed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "already_processed": 0,
+      "newly_processed": 100,
+      "processing_time": 0.07176351547241211
+    },
+    {
+      "batch_number": 5,
+      "batch_size": 100,
+      "leads_processed": 100,
+      "affiliations_processed": 20,
+      "organizations_created": 0,
+      "organizations_matched": 20,
+      "links_created": 20,
+      "migrations_performed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "already_processed": 0,
+      "newly_processed": 100,
+      "processing_time": 29.684951543807983
+    },
+    {
+      "batch_number": 6,
+      "batch_size": 12,
+      "leads_processed": 12,
+      "affiliations_processed": 12,
+      "organizations_created": 1,
+      "organizations_matched": 11,
+      "links_created": 12,
+      "migrations_performed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "already_processed": 0,
+      "newly_processed": 12,
+      "processing_time": 21.088465690612793
+    }
+  ],
+  "processed_leads_sample": [
+    {
+      "lead_id": "685aa8382ad72e2cc876c798",
+      "lead_name": "Sophie Dvali",
+      "batch_number": 1,
+      "processing_time": 0.0004820823669433594,
+      "result": {
+        "lead_id": "685aa8382ad72e2cc876c798",
+        "affiliations_processed": 0,
+        "organizations_created": 0,
+        "organizations_matched": 0,
+        "links_created": 0,
+        "errors": 0,
+        "migration_performed": false
+      }
+    },
+    {
+      "lead_id": "685aa8382ad72e2cc876c799",
+      "lead_name": "Caio Seguin",
+      "batch_number": 1,
+      "processing_time": 0.00045013427734375,
+      "result": {
+        "lead_id": "685aa8382ad72e2cc876c799",
+        "affiliations_processed": 0,
+        "organizations_created": 0,
+        "organizations_matched": 0,
+        "links_created": 0,
+        "errors": 0,
+        "migration_performed": false
+      }
+    },
+    {
+      "lead_id": "685aa8382ad72e2cc876c79a",
+      "lead_name": "Richard Betzel",
+      "batch_number": 1,
+      "processing_time": 0.00043845176696777344,
+      "result": {
+        "lead_id": "685aa8382ad72e2cc876c79a",
+        "affiliations_processed": 0,
+        "organizations_created": 0,
+        "organizations_matched": 0,
+        "links_created": 0,
+        "errors": 0,
+        "migration_performed": false
+      }
+    },
+    {
+      "lead_id": "685aa8382ad72e2cc876c79b",
+      "lead_name": "Andrew M. Leifer",
+      "batch_number": 1,
+      "processing_time": 0.0004296302795410156,
+      "result": {
+        "lead_id": "685aa8382ad72e2cc876c79b",
+        "affiliations_processed": 0,
+        "organizations_created": 0,
+        "organizations_matched": 0,
+        "links_created": 0,
+        "errors": 0,
+        "migration_performed": false
+      }
+    },
+    {
+      "lead_id": "685aa8382ad72e2cc876c79c",
+      "lead_name": "Chang-Ki Moon",
+      "batch_number": 1,
+      "processing_time": 0.00041604042053222656,
+      "result": {
+        "lead_id": "685aa8382ad72e2cc876c79c",
+        "affiliations_processed": 0,
+        "organizations_created": 0,
+        "organizations_matched": 0,
+        "links_created": 0,
+        "errors": 0,
+        "migration_performed": false
+      }
+    },
+    {
+      "lead_id": "685aa8382ad72e2cc876c79d",
+      "lead_name": "Matthias Koenig",
+      "batch_number": 1,
+      "processing_time": 0.00042176246643066406,
+      "result": {
+        "lead_id": "685aa8382ad72e2cc876c79d",
+        "affiliations_processed": 0,
+        "organizations_created": 0,
+        "organizations_matched": 0,
+        "links_created": 0,
+        "errors": 0,
+        "migration_performed": false
+      }
+    },
+    {
+      "lead_id": "685aa8382ad72e2cc876c79e",
+      "lead_name": "Ranjini Sircar",
+      "batch_number": 1,
+      "processing_time": 0.00041222572326660156,
+      "result": {
+        "lead_id": "685aa8382ad72e2cc876c79e",
+        "affiliations_processed": 0,
+        "organizations_created": 0,
+        "organizations_matched": 0,
+        "links_created": 0,
+        "errors": 0,
+        "migration_performed": false
+      }
+    },
+    {
+      "lead_id": "685aa8382ad72e2cc876c79f",
+      "lead_name": "Julian F. Butscher",
+      "batch_number": 1,
+      "processing_time": 0.00041294097900390625,
+      "result": {
+        "lead_id": "685aa8382ad72e2cc876c79f",
+        "affiliations_processed": 0,
+        "organizations_created": 0,
+        "organizations_matched": 0,
+        "links_created": 0,
+        "errors": 0,
+        "migration_performed": false
+      }
+    },
+    {
+      "lead_id": "685aa8382ad72e2cc876c7a0",
+      "lead_name": "Stefan R. Pulver",
+      "batch_number": 1,
+      "processing_time": 0.0004241466522216797,
+      "result": {
+        "lead_id": "685aa8382ad72e2cc876c7a0",
+        "affiliations_processed": 0,
+        "organizations_created": 0,
+        "organizations_matched": 0,
+        "links_created": 0,
+        "errors": 0,
+        "migration_performed": false
+      }
+    },
+    {
+      "lead_id": "685aa8382ad72e2cc876c7a1",
+      "lead_name": "Malte C. Gather",
+      "batch_number": 1,
+      "processing_time": 0.00040721893310546875,
+      "result": {
+        "lead_id": "685aa8382ad72e2cc876c7a1",
+        "affiliations_processed": 0,
+        "organizations_created": 0,
+        "organizations_matched": 0,
+        "links_created": 0,
+        "errors": 0,
+        "migration_performed": false
+      }
+    }
+  ],
+  "error_leads": [],
+  "skipped_leads": [],
+  "service_statistics": {
+    "total_organizations": 1846,
+    "organizations_from_processing": 1846,
+    "leads_with_affiliations": 16084,
+    "leads_with_organization_links": 16084,
+    "cache_size": 15,
+    "confidence_threshold": 0.8
+  }
+}
