@@ -1,0 +1,14 @@
+# Local justfile overrides
+# Copy this to .justfile.local and customize for your environment
+# .justfile.local is gitignored
+
+# Override MongoDB URI for local development
+# export MONGO_URI := "mongodb://localhost:27017/"
+# export MONGO_DB_NAME := "optoleads_dev"
+
+# Override LLM provider
+# export GOOGLE_API_KEY := "your-key-here"
+
+# Custom recipes can go here
+# my-custom-command:
+#     echo "Running custom command"

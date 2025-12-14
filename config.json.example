@@ -1,0 +1,48 @@
+{
+  "database": {
+    "name": "optobiolabs_leads",
+    "collections": {
+      "candidate_urls": "candidate_lab_urls",
+      "extracted_personnel": "leads",
+      "articles": "articles",
+      "authors": "leads",
+      "api_data": "api_data",
+      "leads": "leads",
+      "organizations": "organizations",
+      "research_articles": "articles",
+      "logs": "logs",
+      "researchers": "leads",
+      "researchers_input": "leads",
+      "processed_urls": "processed_urls"
+    }
+  },
+  "scrapers": {
+    "shared": {
+      "user_agent": "ResearcherPipelineBot/1.0 (+http://goodbot.de/botinfo)",
+      "requests_timeout_seconds": 15,
+      "playwright_timeout_milliseconds": 30000,
+      "retry_max_attempts": 3,
+      "retry_wait_initial_seconds": 2,
+      "retry_wait_max_seconds": 10
+    },
+    "pubmed": {
+      "email": "your-email@example.com",
+      "query": "(\"optogenetics\" OR \"channelrhodopsin\" OR \"opsins\" OR \"chemogenetics\")",
+      "max_results": 100,
+      "max_age_months": 24
+    },
+    "arxiv": {
+      "query": "(cat:physics.optics OR cat:q-bio.NC OR cat:q-bio) AND (\"optogenetics\" OR \"channelrhodopsin\" OR \"opsins\" OR \"chemogenetics\")",
+      "max_articles": 100,
+      "sort_by": "SubmittedDate",
+      "sort_order": "DESCENDING"
+    }
+  },
+  "llm": {
+    "llm_provider": "google",
+    "gemini_model_name": "gemini-1.5-flash-latest",
+    "openrouter_model_name": "qwen/qwen3-30b-a3b",
+    "ollama_host": "http://localhost:11434",
+    "ollama_model_name": "llama3.2:3b"
+  }
+}

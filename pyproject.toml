@@ -1,0 +1,135 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optoleads"
+version = "0.1.0"
+description = "OptoLeads - Unified CLI for research pipeline (scrapers, pipelines, utils) kept inside projects/optoleads"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "OptoLeads Team" }
+]
+dependencies = [
+  "typer>=0.12.0",
+  "pymongo>=4.0.0",
+  "motor>=3.0.0",
+  "requests>=2.25.0",
+  "beautifulsoup4>=4.9.3",
+  "playwright>=1.18.0",
+  "google-api-python-client>=2.30.0",
+  "pydantic>=2.0.0",
+  "pydantic-settings>=2.0.0",
+  "tenacity>=8.0.0",
+  "arxiv>=1.4.0",
+  "proxycurl-py>=0.1.0",
+  "sentence-transformers>=2.2.0",
+  "scikit-learn>=1.0.0",
+  "rich>=13.0.0",
+  "tavily-python>=0.3.0",
+  "python-dotenv>=1.0.0",
+  "fuzzywuzzy>=0.18.0",
+  "networkx>=2.8.0",
+  "plotly>=5.0.0",
+  # Package 2: LLM Integration & Search
+  "google-generativeai>=0.8.0",
+  "openai>=1.0.0",
+  "tiktoken>=0.8.0",
+  "phonenumbers>=8.13.0",
+  "email-validator>=2.0.0",
+  "semanticscholar>=0.8.0",  # For academic paper metadata enrichment
+]
+
+[project.scripts]
+optoleads = "app.main:app"
+
+[project.optional-dependencies]
+dev = [
+  "ruff>=0.6.0",
+  "black>=24.3",
+  "mypy>=1.10",
+  "pytest>=8",
+  "pip-audit>=2.0.0",
+  "pipdeptree>=2.0.0",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/optobiolabs/optoleads"
+"Bug Tracker" = "https://github.com/optobiolabs/optoleads/issues"
+
+[tool.setuptools]
+# We have a nested package structure:
+# - project root here: projects/optoleads
+# - code root: projects/optoleads/src
+# - the code imports from "src.shared", i.e. there is a nested package at src/src/shared/*.py
+# We include both:
+#   - top-level packages under src/ (e.g., app, pipelines, scrapers, services, etc.)
+#   - the nested "src" package under src/src (so imports like "src" are a real package.
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+# Exclude a variety of commonly ignored directories.
+extend-exclude = [
+  ".eggs",
+  ".git",
+  ".hg",
+  ".mypy_cache",
+  ".tox",
+  ".venv",
+  "_build",
+  "buck-out",
+  "build",
+  "dist",
+  # Data files
+  "data",
+  "docs",
+  "notebooks",
+  # Generated files
+  "*.pyc",
+  "__pycache__",
+]
+
+[tool.ruff.lint]
+# Enable the pycodestyle (`E`) and Pyflakes (`F`) rules by default.
+select = ["E", "F"]
+# Ignore line-too-long errors (E501) - let Black handle line length
+ignore = ["E501"]
+# Allow autofix for all enabled rules (when `--fix`) is provided.
+fixable = ["A", "B", "C", "D", "E", "F", "G", "I", "N", "Q", "S", "T", "W", "ANN", "ARG", "BLE", "COM", "DTZ", "EM", "ERA", "EXE", "FBT", "ICN", "INP", "ISC", "NPY", "PD", "PGH", "PIE", "PL", "PT", "PYI", "RET", "RUF", "SIM", "UP", "YTT"]
+unfixable = []
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+  # files
+  | .*\.pyc
+  | __pycache__
+)/
+'''
+
+[tool.mypy]
+# Enable strict type checking
+strict = true
+# Additional checks
+warn_return_any = true
+warn_unused_configs = true
+# Ignore missing imports for now (can be refined later)
+ignore_missing_imports = true
